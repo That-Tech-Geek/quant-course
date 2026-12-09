@@ -1,0 +1,114 @@
+name: Build Quant Finance Masterclass
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "course_content.py"
+      - "render.py"
+      - "quant_finance_masterclass.py"
+      - "requirements.txt"
+      - "tests/**"
+      - ".github/workflows/masterclass-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: masterclass-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Test, render and publish course video
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install native rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg espeak-ng \
+            libcairo2-dev libpango1.0-dev pkg-config \
+            build-essential python3-dev \
+            texlive-latex-base texlive-latex-extra texlive-fonts-recommended \
+            dvisvgm ghostscript fonts-dejavu-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip wheel
+          python -m pip install -r requirements.txt pytest
+
+      - name: Compile and test course source
+        run: |
+          python -m py_compile course_content.py render.py quant_finance_masterclass.py
+          python -m pytest -q
+
+      - name: Render narrated MP4
+        run: python render.py --fps 15
+
+      - name: Validate MP4 container, streams and duration
+        run: |
+          test -s dist/quant_finance_masterclass.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,sample_rate -of json dist/quant_finance_masterclass.mp4 | tee dist/video_metadata.json
+          python - <<'PY'
+          import json, subprocess
+          p = "dist/quant_finance_masterclass.mp4"
+          data = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "format=duration,size:stream=codec_type,codec_name,width,height",
+              "-of", "json", p
+          ], text=True))
+          streams = data.get("streams", [])
+          kinds = {s.get("codec_type") for s in streams}
+          assert {"video", "audio"} <= kinds, f"Missing audio/video stream: {kinds}"
+          video = next(s for s in streams if s["codec_type"] == "video")
+          assert video.get("codec_name") == "h264", video
+          assert video.get("width", 0) >= 640 and video.get("height", 0) >= 360, video
+          duration = float(data["format"]["duration"])
+          assert duration > 300, f"Unexpectedly short course: {duration:.1f}s"
+          print(f"Validated: {duration/60:.1f} min, {data['format']['size']} bytes")
+          PY
+
+      - name: Upload video and transcript as workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: quant-finance-masterclass
+          path: |
+            dist/quant_finance_masterclass.mp4
+            dist/transcript.md
+            dist/video_metadata.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish versioned GitHub Release with MP4
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: masterclass-${{ github.run_number }}
+          name: Quant Finance Masterclass — Build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            Automatically rendered by GitHub Actions from the Manim + eSpeak NG + FFmpeg source.
+
+            - Source commit: ${{ github.sha }}
+            - Video: H.264 MP4, 854×480, 15 fps
+            - Narration: locally synthesised with eSpeak NG
+            - Transcript included as a release asset
+          files: |
+            dist/quant_finance_masterclass.mp4
+            dist/transcript.md
+            dist/video_metadata.json
+          fail_on_unmatched_files: true
