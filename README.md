@@ -30,15 +30,14 @@ Install:
 
 - FFmpeg
 - eSpeak NG
-- Manim's native dependencies and a LaTeX installation (for a full Manim setup)
+- Manim's native dependencies (Cairo/Pango) and DejaVu fonts
 
 On Ubuntu/Debian:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y ffmpeg espeak-ng libcairo2-dev libpango1.0-dev pkg-config \
-  build-essential python3-dev texlive-latex-base texlive-latex-extra \
-  texlive-fonts-recommended dvisvgm ghostscript fonts-dejavu-core
+  build-essential python3-dev fonts-dejavu-core
 ```
 
 ### Python environment
@@ -69,8 +68,8 @@ The final video is written to `dist/quant_finance_masterclass.mp4`; the transcri
 The workflow at [`.github/workflows/masterclass-video.yml`](.github/workflows/masterclass-video.yml):
 
 - runs on relevant pushes to `main` and manual `workflow_dispatch`;
-- installs FFmpeg, eSpeak NG, Manim system libraries and LaTeX;
-- compiles Python and runs the curriculum tests;
+- installs FFmpeg, eSpeak NG, Manim's Cairo/Pango libraries and fonts;
+- compiles Python, runs curriculum tests, and constructs every declared Manim visual as a smoke test;
 - synthesises narration and renders the Manim lecture;
 - validates that the MP4 contains H.264 video and audio, has at least 640×360 resolution, and is longer than five minutes;
 - uploads the MP4, transcript and metadata as a workflow artifact;
