@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json, os
 from pathlib import Path
+import numpy as np
 from manim import *
 
 config.pixel_width=854
@@ -21,7 +22,6 @@ def diagram(kind):
         return VGroup(axes,a,b)
     if kind in ("paths","volatility","jumps"):
         axes=Axes(x_range=[0,10,2],y_range=[-2,3,1],x_length=4.7,y_length=2.3,tips=False,axis_config={"color":MUTED})
-        import numpy as np
         rng=np.random.default_rng(19); group=VGroup(axes)
         for i,c in enumerate([TEAL,GOLD,BLUE]):
             y=np.cumsum(rng.normal(0,.35+i*.06,65)); y=np.clip(y,-1.9,2.7)
