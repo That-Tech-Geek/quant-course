@@ -12,3 +12,13 @@ def test_expected_research_topics_are_present():
 def test_no_duplicate_chapter_titles():
     titles=[c["title"] for c in CHAPTERS]
     assert len(titles)==len(set(titles))
+
+
+def test_every_declared_visual_can_be_constructed():
+    from manim import Mobject
+    from quant_finance_masterclass import diagram
+
+    visual_kinds = {chapter["visual"] for chapter in CHAPTERS}
+    for kind in sorted(visual_kinds):
+        result = diagram(kind)
+        assert isinstance(result, Mobject), f"Visual {kind!r} did not return a Manim object"
