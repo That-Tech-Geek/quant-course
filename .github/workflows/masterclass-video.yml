@@ -34,9 +34,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             ffmpeg espeak-ng \
             libcairo2-dev libpango1.0-dev pkg-config \
-            build-essential python3-dev \
-            texlive-latex-base texlive-latex-extra texlive-fonts-recommended \
-            dvisvgm ghostscript fonts-dejavu-core
+            build-essential python3-dev fonts-dejavu-core
 
       - name: Set up Python
         uses: actions/setup-python@v5
