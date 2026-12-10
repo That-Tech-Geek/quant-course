@@ -2,25 +2,107 @@
 
 A reproducible, narrated quantitative-finance course built with **Manim Community Edition, eSpeak NG and FFmpeg**. No paid video-generation service, GPU or API key is required.
 
-## What the course covers
+## Watch the course chapter by chapter
 
-The curriculum is organised as 13 chapters:
+Each chapter is a separate MP4, so you can watch, revisit or share lessons independently. The embeds below use the latest successful chapter-video release.
 
-1. Probability, distributions, financial returns and Monte Carlo error.
-2. Brownian motion, stochastic differential equations and Itô's lemma.
-3. Geometric Brownian motion and the Black–Scholes replication argument.
-4. Constant-elasticity-of-variance (CEV) dynamics.
-5. Heston stochastic volatility and parameter interpretation.
-6. Characteristic functions, Fourier inversion and FFT option pricing.
-7. Merton jump diffusion and the Bates model.
-8. Calibration, numerical schemes and model comparison.
-9. Predictive log scores, PIT diagnostics, KS tests, Diebold–Mariano tests and Model Confidence Sets.
-10. NIFTY option data, implied-volatility surfaces and quote hygiene.
-11. Dupire local volatility and numerical stability.
-12. Market microstructure, Hawkes processes, order-flow imbalance, Kyle and Hasbrouck.
-13. Wasserstein regime detection, purged validation, financial ML, Hunter–Guard and reproducible research.
+### 01. Probability, distributions and financial returns
 
-The research-focused chapters distinguish risk-neutral pricing from physical forecasting, in-sample fit from predictive evidence, and model architecture from implementation details. The Hunter–Guard section explicitly treats random-feature injection as a negative-control experiment rather than assuming it is equivalent to ridge/Tikhonov regularisation. It also calls out the need to reconcile reported thresholds with the actual implementation.
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-01.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 1](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-01.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-01.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-01.md)
+
+### 02. Brownian motion and stochastic calculus
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-02.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 2](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-02.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-02.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-02.md)
+
+### 03. Geometric Brownian motion and Black–Scholes
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-03.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 3](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-03.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-03.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-03.md)
+
+### 04. CEV: price-dependent volatility
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-04.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-04.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-04.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-04.md)
+
+### 05. Heston stochastic volatility
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-05.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 5](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-05.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-05.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-05.md)
+
+### 06. Characteristic functions and FFT pricing
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-06.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 6](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-06.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-06.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-06.md)
+
+### 07. Merton jumps and the Bates model
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-07.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 7](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-07.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-07.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-07.md)
+
+### 08. Calibration and model comparison
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-08.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 8](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-08.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-08.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-08.md)
+
+### 09. Predictive scoring, PIT and statistical comparison
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-09.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 9](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-09.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-09.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-09.md)
+
+### 10. NIFTY options and implied-volatility surfaces
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-10.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 10](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-10.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-10.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-10.md)
+
+### 11. Dupire local volatility
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-11.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 11](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-11.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-11.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-11.md)
+
+### 12. Market microstructure and Hawkes processes
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-12.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 12](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-12.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-12.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-12.md)
+
+### 13. Order-flow imbalance, Kyle and Hasbrouck
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-13.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 13](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-13.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-13.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-13.md)
+
+### 14. Wasserstein distances and regime detection
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-14.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 14](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-14.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-14.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-14.md)
+
+### 15. Financial machine learning and Hunter–Guard
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-15.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 15](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-15.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-15.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-15.md)
+
+### 16. Reproducible research and the complete synthesis
+
+<video src="https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-16.mp4" controls preload="none" width="100%">Your browser does not support embedded video. [Watch chapter 16](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-16.mp4).</video>
+
+[Download MP4](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-16.mp4) · [Chapter transcript](https://github.com/That-Tech-Geek/quant-course/releases/latest/download/chapter-16.md)
+
+[Download all chapter videos and transcripts](https://github.com/That-Tech-Geek/quant-course/releases/latest)
 
 ## Run locally
 
