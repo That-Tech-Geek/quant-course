@@ -139,11 +139,12 @@ pip install pytest
 ```bash
 python -m py_compile course_content.py render.py quant_finance_masterclass.py
 pytest -q
-python render.py --preview 3       # short smoke render
-python render.py --fps 15          # complete narrated course
+python render.py --preview 3       # short smoke render of chapter 1
+python render.py --chapter 5       # render only chapter 5
+python render.py --fps 15          # render all 16 chapter videos
 ```
 
-The final video is written to `dist/quant_finance_masterclass.mp4`; the transcript is written to `dist/transcript.md`. The build creates WAV narration chunks and a JSON timing manifest under `build/`.
+Individual videos are written to `dist/chapters/chapter-01.mp4` through `chapter-16.mp4`, with matching chapter transcripts. The combined transcript and `video_metadata.json` are written to `dist/`. WAV narration chunks and per-chapter timing manifests live under `build/`.
 
 ## GitHub Actions: automatic video build
 
@@ -152,14 +153,14 @@ The workflow at [`.github/workflows/masterclass-video.yml`](.github/workflows/ma
 - runs on relevant pushes to `main` and manual `workflow_dispatch`;
 - installs FFmpeg, eSpeak NG, Manim's Cairo/Pango libraries and fonts;
 - compiles Python, runs curriculum tests, and constructs every declared Manim visual as a smoke test;
-- synthesises narration and renders the Manim lecture;
-- validates that the MP4 contains H.264 video and audio, has at least 640×360 resolution, and is longer than five minutes;
-- uploads the MP4, transcript and metadata as a workflow artifact;
-- publishes the same files as a versioned GitHub Release.
+- synthesises narration and renders one independently playable Manim MP4 for each of the 16 chapters;
+- validates every chapter file for H.264 video, audio, minimum 640×360 resolution and non-trivial duration;
+- uploads all chapter videos, chapter transcripts, the combined transcript and metadata as a workflow artifact;
+- publishes the complete chapter set as a versioned GitHub Release. README embeds resolve against the latest successful chapter release.
 
 **Why the MP4 is a Release asset, not a Git commit:** generated video binaries are large and change on every rebuild. Keeping them out of Git history avoids bloating clones and making every source change expensive. The Release is attached to this repository and provides a stable download.
 
-To start a build manually, open **Actions → Build Quant Finance Masterclass → Run workflow**. A push to a course source file also starts the workflow.
+To start a build manually, open **Actions → Build Quant Finance Chapter Videos → Run workflow**. A push to a course source file also starts the workflow.
 
 ## Files
 
@@ -167,7 +168,7 @@ To start a build manually, open **Actions → Build Quant Finance Masterclass �
 |---|---|
 | `course_content.py` | Chapter narration, equations and visual metadata |
 | `quant_finance_masterclass.py` | Manim scene and animated mathematical visuals |
-| `render.py` | eSpeak narration, timing manifest, Manim orchestration and FFmpeg export |
+| `render.py` | Per-chapter eSpeak narration, timing manifests, Manim orchestration and FFmpeg export |
 | `tests/test_course.py` | Curriculum integrity checks |
 | `.github/workflows/masterclass-video.yml` | CI build, MP4 validation, artifact and Release publishing |
 
