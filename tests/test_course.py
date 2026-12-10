@@ -31,4 +31,4 @@ def test_chapter_renderer_splits_narration_without_losing_content():
         chunks = sentences(chapter["narration"])
         assert chunks
         assert all(len(chunk.split()) <= 90 for chunk in chunks)
-        assert " ".join(chunks).replace("  ", " ") == " ".join(chapter["narration"].split())
+        assert " ".join(" ".join(chunks).split()) == " ".join(chapter["narration"].split())
