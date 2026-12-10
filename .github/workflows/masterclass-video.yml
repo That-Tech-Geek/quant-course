@@ -1,4 +1,4 @@
-name: Build Quant Finance Masterclass
+name: Build Quant Finance Chapter Videos
 
 on:
   push:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   render:
-    name: Test, render and publish course video
+    name: Test, render and publish chapter videos
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -52,61 +52,73 @@ jobs:
           python -m py_compile course_content.py render.py quant_finance_masterclass.py
           python -m pytest -q
 
-      - name: Render narrated MP4
+      - name: Render one video per chapter
         run: python render.py --fps 15
 
-      - name: Validate MP4 container, streams and duration
+      - name: Validate every chapter MP4
         run: |
-          test -s dist/quant_finance_masterclass.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,sample_rate -of json dist/quant_finance_masterclass.mp4 | tee dist/video_metadata.json
           python - <<'PY'
           import json, subprocess
-          p = "dist/quant_finance_masterclass.mp4"
-          data = json.loads(subprocess.check_output([
-              "ffprobe", "-v", "error", "-show_entries",
-              "format=duration,size:stream=codec_type,codec_name,width,height",
-              "-of", "json", p
-          ], text=True))
-          streams = data.get("streams", [])
-          kinds = {s.get("codec_type") for s in streams}
-          assert {"video", "audio"} <= kinds, f"Missing audio/video stream: {kinds}"
-          video = next(s for s in streams if s["codec_type"] == "video")
-          assert video.get("codec_name") == "h264", video
-          assert video.get("width", 0) >= 640 and video.get("height", 0) >= 360, video
-          duration = float(data["format"]["duration"])
-          assert duration > 300, f"Unexpectedly short course: {duration:.1f}s"
-          print(f"Validated: {duration/60:.1f} min, {data['format']['size']} bytes")
+          from pathlib import Path
+          from course_content import CHAPTERS
+          root = Path("dist/chapters")
+          files = sorted(root.glob("chapter-*.mp4"))
+          assert len(files) == len(CHAPTERS), f"Expected {len(CHAPTERS)} chapter videos, found {len(files)}"
+          rows = []
+          for path in files:
+              data = json.loads(subprocess.check_output([
+                  "ffprobe", "-v", "error", "-show_entries",
+                  "format=duration,size:stream=codec_type,codec_name,width,height",
+                  "-of", "json", str(path)
+              ], text=True))
+              streams = data["streams"]
+              kinds = {s.get("codec_type") for s in streams}
+              assert {"video", "audio"} <= kinds, f"{path}: missing audio/video"
+              video = next(s for s in streams if s["codec_type"] == "video")
+              assert video.get("codec_name") == "h264", f"{path}: {video}"
+              assert video.get("width", 0) >= 640 and video.get("height", 0) >= 360, f"{path}: {video}"
+              duration = float(data["format"]["duration"])
+              assert duration > 20, f"{path}: unexpectedly short ({duration:.1f}s)"
+              rows.append({"file": path.name, "duration_seconds": round(duration, 2),
+                           "size_bytes": int(data["format"]["size"])})
+              print(f"Validated {path}: {duration/60:.2f} min, {data['format']['size']} bytes")
+          metadata = json.loads(Path("dist/video_metadata.json").read_text())
+          assert metadata["chapter_count"] == len(CHAPTERS)
+          Path("dist/video_metadata.json").write_text(json.dumps(
+              {"chapter_count": len(CHAPTERS), "videos": rows,
+               "chapters": metadata["chapters"]}, indent=2))
           PY
 
-      - name: Upload video and transcript as workflow artifacts
+      - name: Upload chapter videos and transcripts as workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: quant-finance-masterclass
+          name: quant-finance-chapter-videos
           path: |
-            dist/quant_finance_masterclass.mp4
+            dist/chapters/*.mp4
+            dist/chapters/*.md
             dist/transcript.md
             dist/video_metadata.json
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
 
-      - name: Publish versioned GitHub Release with MP4
+      - name: Publish chapter videos as versioned GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: masterclass-${{ github.run_number }}
-          name: Quant Finance Masterclass — Build ${{ github.run_number }}
+          tag_name: chapters-${{ github.run_number }}
+          name: Quant Finance — Chapter Videos — Build ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           make_latest: true
           generate_release_notes: true
           body: |
-            Automatically rendered by GitHub Actions from the Manim + eSpeak NG + FFmpeg source.
+            One independently playable MP4 per curriculum chapter.
 
             - Source commit: ${{ github.sha }}
-            - Video: H.264 MP4, 854×480, 15 fps
-            - Narration: locally synthesised with eSpeak NG
-            - Transcript included as a release asset
+            - Format: H.264 MP4, 854×480, 15 fps, AAC audio
+            - Chapter transcripts and course transcript included.
           files: |
-            dist/quant_finance_masterclass.mp4
+            dist/chapters/*.mp4
+            dist/chapters/*.md
             dist/transcript.md
             dist/video_metadata.json
           fail_on_unmatched_files: true
